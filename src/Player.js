@@ -97,7 +97,13 @@ export class Player {
             if (k === this.keysMap.right) this.keys.right = true;
             if (k === this.keysMap.shoot || k === this.keysMap.shootAlt || k === this.keysMap.shootAlt2) this.keys.shoot = true;
             
-            if (this.isDead || window.gamePaused) return;
+            if (window.gamePaused) return;
+            if (this.isDead) {
+                if (this.waitingForRespawn && (k === this.keysMap.shoot || k === this.keysMap.shootAlt || k === this.keysMap.shootAlt2)) {
+                    this.waitingForRespawn = false;
+                }
+                return;
+            }
 
             if (k === this.keysMap.prev) this.cycleWeapon(-1);
             if (k === this.keysMap.next) this.cycleWeapon(1);
@@ -172,6 +178,8 @@ export class Player {
     updateUI() {
         if (this.health <= 0 && !this.isDead) {
             this.isDead = true;
+            this.waitingForRespawn = true;
+            this.respawnTimer = 5.0;
             this.meshGroup.visible = false;
         }
 
@@ -227,6 +235,7 @@ export class Player {
         if (this.health <= 0) {
             this.health = 0;
             this.isDead = true;
+            this.waitingForRespawn = true; // 按键后才开始读条
             this.meshGroup.visible = false;
             this.respawnTimer = 5.0; // 5秒复活机制
             if (this.audioManager) this.audioManager.playTone(200, "sawtooth", 0.5, 0); 
@@ -282,8 +291,13 @@ export class Player {
         if (isPaused) return; // Note we don't return if isDead here, let it tick
         
         if (this.isDead) {
-            this.respawnTimer -= dt;
             const healthUI = document.getElementById(this.id === 1 ? 'p1-health' : 'p2-health');
+            if (this.waitingForRespawn) {
+                if (healthUI) healthUI.innerHTML = `<span style="font-size:14px; color:#ffcc00; animation: blink 1s infinite;">重伤！按 [${this.id===1?'空格':'回车'}] 呼叫增援</span>`;
+                return;
+            }
+            
+            this.respawnTimer -= dt;
             if (healthUI) healthUI.textContent = `抢救中: ${Math.ceil(this.respawnTimer)}s`;
             
             if (this.respawnTimer <= 0) {

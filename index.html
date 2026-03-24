@@ -36,6 +36,11 @@
             WAVE 1
         </div>
 
+        <!-- 击杀数醒目展示 -->
+        <div id="score-display" class="glass-panel" style="display:none; position:absolute; top: 120px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 18px; font-weight: bold; font-family: sans-serif; letter-spacing: 1px; padding: 4px 20px; border-radius: 20px; border: 1px solid rgba(255, 68, 68, 0.4); box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3); z-index: 10;">
+            💀 终结数: <span id="score" style="color:#ff6666; font-size: 24px;">0</span>
+        </div>
+
         <div id="p2-help" class="help-box glass-panel" style="right: 20px; text-align: right;">
             <div style="color:#8888ff; font-weight:bold; margin-bottom: 5px; font-family: sans-serif;">🔵 P2 (蓝) 操作</div>
             <div>[方向键] 移动</div>
@@ -50,7 +55,6 @@
             <div style="margin-bottom:5px;">血量: <span id="p1-health" class="hearts"></span></div>
             <div style="margin-bottom:8px;">武器: <span id="p1-weapon" style="color:#ffffff; font-weight:bold;">手枪</span> <span style="opacity:0.6;">| 弹药:&nbsp;</span><span id="p1-ammo" style="font-weight:bold;">无限</span></div>
             <div id="p1-inv" style="font-size: 14px; color: #ccc; margin-bottom: 4px;">墙:10 桶:5 雷:3</div>
-            <div style="font-size:12px; color:#aaa; margin-top: 10px;">团队击杀: <span id="score" style="color:#fff; font-weight:bold;">0</span></div>
         </div>
 
         <div id="p2-stats" class="player-stats glass-panel" style="right: 20px; text-align: right; display:none;">
@@ -58,7 +62,6 @@
             <div style="margin-bottom:5px;"><span id="p2-health" class="hearts"></span> :血量</div>
             <div style="margin-bottom:8px;"><span style="opacity:0.6;">弹药:&nbsp;</span><span id="p2-ammo" style="font-weight:bold;">无限</span> <span style="opacity:0.6;">|</span> <span id="p2-weapon" style="color:#ffffff; font-weight:bold;">手枪</span> :武器</div>
             <div id="p2-inv" style="font-size: 14px; color: #ccc; margin-bottom: 4px;">墙:10 桶:5 雷:3</div>
-            <div style="color:#aaa; font-size:12px; margin-top: 10px;">队伍共享击杀统计</div>
         </div>
     </div>
     <div id="toast-container" style="position:fixed; top:25%; left:50%; transform:translateX(-50%); pointer-events:none; z-index:100; display:flex; flex-direction:column; align-items:center; gap:10px;"></div>

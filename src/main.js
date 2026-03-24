@@ -71,6 +71,9 @@ class Game {
         this.gameState = 'PLAYING';
         document.getElementById('start-screen').style.display = 'none';
         
+        const scoreUI = document.getElementById('score-display');
+        if (scoreUI) scoreUI.style.display = 'block';
+
         this.players = [new Player(this.world, 1, this.audioManager)];
         if (numPlayers === 2) {
             this.players.push(new Player(this.world, 2, this.audioManager));
