@@ -1,0 +1,82 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: monospace;
+    user-select: none;
+}
+#ui {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    color: white; pointer-events: none;
+    font-family: monospace; font-size: 16px;
+    text-shadow: 1px 1px 2px black;
+    z-index: 10;
+}
+.glass-panel {
+    background: rgba(20, 20, 25, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: #f0f0f0;
+}
+.help-box {
+    position: absolute;
+    top: 20px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    line-height: 1.6;
+    transition: opacity 0.3s;
+}
+.help-box.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+@keyframes damage-flash {
+    0% { background-color: rgba(255, 0, 0, 0.8); box-shadow: 0 0 20px red; border-color: red;}
+    100% { background-color: rgba(0, 0, 0, 0.6); box-shadow: none; border-color: #333;}
+}
+.flashing {
+    animation: damage-flash 0.3s ease-out;
+}
+.player-stats {
+    position: absolute;
+    bottom: 20px;
+    padding: 20px 30px;
+    border-radius: 16px;
+    pointer-events: auto;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.start-btn {
+    font-size: 20px; 
+    margin: 12px; 
+    padding: 15px 40px; 
+    border: 1px solid rgba(255,255,255,0.2); 
+    background: rgba(255,255,255,0.05); 
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.start-btn:hover {
+    background: rgba(255,255,255,0.15);
+    transform: scale(1.05);
+    border-color: rgba(255,255,255,0.4);
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+.hearts {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 3px;
+    font-size: 20px;
+    letter-spacing: -1px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.8);
+}
+
+#app {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+}
